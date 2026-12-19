@@ -1,0 +1,125 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data atus_00003;
+5          infile datalines pad missover lrecl=137;
+6
+7          input
+8            CASEID         1-14
+9            YEAR           15-19
+10           PERNUM         20-21
+11           LINENO         22-24
+12           WT06           25-41
+13           AGE            42-44
+14           SEX            45-46
+15           RACE           47-50
+16           HISPAN         51-54
+17           ASIAN          55-57
+18           MARST          58-59
+19           YRIMMIG        60-62
+20           CITIZEN        63-65
+21           GENHEALTH      66-67
+22           OTHERLANG      68-69
+23           ACT_CAREHH     70-73
+24           ACT_CARENHH    74-77
+25           ACT_EDUC       78-81
+26           ACT_FOOD       82-85
+27           ACT_GOVSERV    86-89
+28           ACT_HHACT      90-93
+29           ACT_HHSERV     94-97
+30           ACT_PCARE      98-101
+31           ACT_PHONE      102-105
+32           ACT_PROFSERV   106-109
+33           ACT_PURCH      110-113
+34           ACT_RELIG      114-117
+35           ACT_SOCIAL     118-121
+36           ACT_SPORTS     122-125
+37           ACT_TRAVEL     126-129
+38           ACT_VOL        130-133
+39           ACT_WORK       134-137
+40         ;
+41         format
+42           CASEID        14.
+43           WT06          17.
+44         ;
+45         datalines;
+136        ;
+137
+138        run;
+
+NOTE: The data set WORK.ATUS_00003 has 90 observations and 32 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        data time;
+141        set  atus_00003;
+142
+143        IF AGE>24;
+144        IF AGE<65;
+145
+146        IF HISPAN IN (0210:0260) THEN RACETH="HISPANIC"; ELSE
+147        IF RACE IN(0100) THEN RACETH="NHWHITE"; ELSE
+148        IF RACE IN(0110) THEN RACETH="NHBLACK"; ELSE DELETE;
+149
+150
+151        IF RACETH="NHWHITE" THEN WHITE=1; ELSE WHITE=0;
+152        IF RACETH="NHBLACK" THEN BLACK=1; ELSE BLACK=0;
+153        IF RACETH="HISPANIC" THEN HISPANIC=1; ELSE HISPANIC=0;
+154
+155        IF GENHEALTH IN(04,05) THEN POORSRH=1; ELSE
+156        IF GENHEALTH IN(01,02,03) THEN POORSRH=0; ELSE DELETE;
+157
+158        /*THESE ARE THE TIME VARIABLES*/
+159        PERSONALCARE=(ACT_PCARE)/60;
+160        HOUSEWORK=(ACT_PURCH+ACT_HHACT+ACT_HHSERV)/60;
+161        PAIDWORK=(ACT_WORK+ACT_PROFSERV)/60;
+162        LEISURE=(ACT_SPORTS+ACT_FOOD+ACT_SOCIAL+ACT_RELIG+ACT_PHONE)/60;
+163        VOLTRAVEL=(ACT_VOL+ACT_TRAVEL+ACT_GOVSERV)/60;
+164        CARING=(ACT_CAREHH+ACT_CARENHH)/60;
+165        EDUCATION=(ACT_EDUC)/60;
+166
+167        if otherlang=02 then delete;
+168
+169        run;
+
+NOTE: There were 90 observations read from the data set WORK.ATUS_00003.
+NOTE: The data set WORK.TIME has 49 observations and 44 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+170
+171        PROC SORT DATA=TIME; BY POORSRH; RUN;
+NOTE: There were 49 observations read from the data set WORK.TIME.
+NOTE: The data set WORK.TIME has 49 observations and 44 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+172
+173        proc SURVEYMEANS data=time;
+174        BY POORSRH;
+175        WEIGHT WT06;
+176        VAR PERSONALCARE HOUSEWORK PAIDWORK LEISURE VOLTRAVEL CARING EDUCATION;
+177        RUN;
+NOTE: PROCEDURE SURVEYMEANS used (Total process time):
+      real time           1.35 seconds
+      cpu time            1.33 seconds
+      
+
+178
+179        PROC REG DATA=TIME plots=NONE;
+180        MODEL PERSONALCARE=POORSRH;
+181        WEIGHT WT06;
+182        RUN;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
