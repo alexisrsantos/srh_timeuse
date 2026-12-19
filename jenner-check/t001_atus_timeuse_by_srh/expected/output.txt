@@ -1,0 +1,84 @@
+                                                   The Jenner System             12:11 Saturday, December 19, 2026     1
+
+
+POORSRH=0
+
+                                               The SURVEYMEANS Procedure
+
+     Data Summary
+
+     Number of Observations              24
+     Sum of Weights                      172548809.33
+
+Statistics
+                                                                     95% CL for Mean
+Variable                N            Mean  Std Error of Mean
+--------------------------------------------------------------------------------------------
+PERSONALCARE           24        9.125608           0.501391      8.08840186      10.1628147
+HOUSEWORK              24        1.001269           0.294674      0.39168996       1.6108473
+PAIDWORK               24        5.915758           0.999700      3.84772071       7.9837948
+LEISURE                24        4.821221           1.012308      2.72710305       6.9153389
+VOLTRAVEL              24        1.205661           0.239510      0.71019775       1.7011242
+CARING                 24        1.199965           0.401116      0.37019299       2.0297365
+EDUCATION              24        0.232773           0.237674     -0.25889221       0.7244392
+--------------------------------------------------------------------------------------------
+
+
+
+POORSRH=1
+
+                                                   The Jenner System             12:11 Saturday, December 19, 2026     2
+
+                                               The SURVEYMEANS Procedure
+
+     Data Summary
+
+     Number of Observations              25
+     Sum of Weights                      185397012.3
+
+Statistics
+                                                                     95% CL for Mean
+Variable                N            Mean  Std Error of Mean
+--------------------------------------------------------------------------------------------
+PERSONALCARE           25        9.727314           0.650352      8.38505382      11.0695740
+HOUSEWORK              25        2.551628           0.424626      1.67524259       3.4280141
+PAIDWORK               25        1.958853           0.746030      0.41912365       3.4985821
+LEISURE                25        8.271155           0.983887      6.24051113      10.3017979
+VOLTRAVEL              25        0.772332           0.272973      0.20894406       1.3357209
+CARING                 25        0.535827           0.234930      0.05095470       1.0206996
+EDUCATION              25        0.088809           0.091610     -0.10026576       0.2778833
+--------------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System             12:11 Saturday, December 19, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: PERSONALCARE                                            
+
+                                         Number of Observations Read        49
+                                         Number of Observations Used        49
+
+                                                      Weight: WT06
+
+                                                 Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares    Square   F Value    Pr > F
+                          ---------------  --------  ----------  --------  --------  --------
+                          Model                   1    32356797  32356797      0.65    0.4255
+                          Error                  47  2353197481  50068032                    
+                          Corrected Total        48  2385554278                              
+
+                               Root MSE          7075.87673    R-Square            0.0136
+                               Dependent Mean       9.43726    Adj R-Sq           -0.0074
+                               Coeff Var        74978.08416
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    9.12561   0.53867     16.94    <.0001
+                              POORSRH           1    0.60171   0.74848      0.80    0.4255
+

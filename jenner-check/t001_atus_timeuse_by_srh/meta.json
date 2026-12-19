@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_atus_timeuse_by_srh",
+  "source_file": "CODE/atus_00003.sas",
+  "source_blob_sha": "22c88a9d3c2e73699e7f8133831b61e27ec686b1",
+  "source_commit": "a7233c2c4c38018c3d6a7c673b54f5ff3b61f6f7",
+  "notes": "Time-use by self-rated-health: the DATA step input spec, the TIME recode step, PROC SORT, PROC SURVEYMEANS BY POORSRH and the first PROC REG; 90 real rows from DATA-RAW/atus_00003.dat inlined as datalines; libname/filename/ODS PDF paths removed."
+}
